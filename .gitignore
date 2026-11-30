@@ -1,0 +1,9 @@
+bin/
+obj/
+.dotnet-local/
+*.tmod
+*.log
+*.user
+.DS_Store
+.vs/
+.idea/

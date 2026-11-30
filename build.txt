@@ -1,0 +1,3 @@
+displayName = test
+author = claustra01
+version = 0.1
