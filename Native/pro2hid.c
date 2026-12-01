@@ -1,7 +1,7 @@
 // USB input for the Nintendo Switch 2 Pro Controller. All calls use the game thread.
 #include <IOKit/hid/IOHIDManager.h>
 #include <stdint.h>
-#include <string.h>
+#include "usb_setup.h"
 #include <mach/mach_time.h>
 
 typedef struct {
@@ -56,11 +56,12 @@ int pad_start(void) {
     IOHIDManagerRegisterDeviceMatchingCallback(manager, added, NULL);
     IOHIDManagerRegisterDeviceRemovalCallback(manager, removed, NULL);
     IOHIDManagerScheduleWithRunLoop(manager, CFRunLoopGetCurrent(), MODE);
-    return IOHIDManagerOpen(manager, 0) == kIOReturnSuccess;
+    return IOHIDManagerOpen(manager, 0) == kIOReturnSuccess && usb_setup_start(MODE);
 }
 
-int pad_read(PadState *out) {
+int pad_read(PadState *out, int32_t *setup_event) {
     for (int n=0; n<32 && CFRunLoopRunInMode(MODE, 0, true)==kCFRunLoopRunHandledSource; ++n) {}
+    *setup_event = usb_setup_poll();
     if (!active || !last_report || mach_absolute_time() - last_report > max_age) return 0;
     *out = state;
     return 1;
@@ -68,6 +69,7 @@ int pad_read(PadState *out) {
 
 void pad_stop(void) {
     if (!manager) return;
+    usb_setup_stop(MODE);
     IOHIDManagerUnscheduleFromRunLoop(manager, CFRunLoopGetCurrent(), MODE);
     IOHIDManagerClose(manager, 0);
     CFRelease(manager);

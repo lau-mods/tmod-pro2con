@@ -17,8 +17,9 @@ internal struct PadSample
 internal sealed class UsbPad : IDisposable
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int Start();
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int Read(out PadSample state);
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int Read(out PadSample state, out int setupEvent);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void Stop();
+    private readonly Mod mod;
     private IntPtr library, joystick;
     private int instance = -1;
     private Read read;
@@ -28,6 +29,7 @@ internal sealed class UsbPad : IDisposable
 
     public UsbPad(Mod mod)
     {
+        this.mod = mod;
         file = Path.Combine(Path.GetTempPath(), $"terraria-pro2-{Guid.NewGuid():N}.dylib");
         try
         {
@@ -37,7 +39,7 @@ internal sealed class UsbPad : IDisposable
             file = null;
             read = Function<Read>("pad_read");
             stop = Function<Stop>("pad_stop");
-            if (Function<Start>("pad_start")() == 0) throw new IOException("IOHIDManagerOpen failed.");
+            if (Function<Start>("pad_start")() == 0) throw new IOException("Could not start USB controller monitoring.");
         }
         catch { Dispose(); throw; }
     }
@@ -48,7 +50,10 @@ internal sealed class UsbPad : IDisposable
     // Return false if another controller owns Terraria's primary gamepad slot.
     public bool Poll(out PadSample state, SwitchSettings config, bool inInterface)
     {
-        if (read(out state) == 0) { Detach(); return false; }
+        int hasInput = read(out state, out int setupEvent);
+        if (setupEvent == 1) mod.Logger.Info("Switch 2 USB initialization complete.");
+        else if (setupEvent != 0) mod.Logger.Warn($"Switch 2 USB initialization failed (0x{setupEvent:X8}). Retrying while connected.");
+        if (hasInput == 0) { Detach(); return false; }
         int count = SDL.SDL_NumJoysticks();
         for (int i = 0; i < count; ++i)
         {

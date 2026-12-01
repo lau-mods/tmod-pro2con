@@ -105,7 +105,7 @@ public sealed class ControllerSystem : ModSystem
     {
         var config = ModContent.GetInstance<SwitchSettings>();
         if (config == null) return orig();
-        if (!config.Enabled) { failed = false; pad?.Detach(); LosePad(); return orig(); }
+        if (!config.Enabled) { failed = false; pad?.Dispose(); pad = null; LosePad(); return orig(); }
         if (failed) return orig();
         PadSample sample;
         bool connected;
@@ -214,6 +214,6 @@ public sealed class SwitchControlsCommand : ModCommand
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         if (!ModContent.GetInstance<ControllerSystem>().OpenEditor())
-            caller.Reply("USBのSwitch 2 Pro Controllerを接続し、pro2steamで初期化してください。");
+            caller.Reply("Switch 2 Pro Controller を USB で接続し、初期化が終わってから再度お試しください。");
     }
 }

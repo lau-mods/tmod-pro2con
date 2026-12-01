@@ -2,9 +2,15 @@ Configs: {
 	SwitchSettings: {
 		DisplayName: Switch 2 Pro Controller
 
+		Headers: {
+			Controller: Controller
+			Sticks: Sticks and cursor
+			Bindings: Button assignments
+		}
+
 		Enabled: {
 			Label: Enable USB controller
-			Tooltip: Reads a USB-initialized Switch 2 Pro Controller on macOS.
+			Tooltip: Automatically initializes and reads a Switch 2 Pro Controller connected over USB on macOS.
 		}
 
 		SwapShouldersAndTriggers: {

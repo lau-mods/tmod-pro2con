@@ -1,15 +1,13 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader.Config;
 
 namespace test.Controls;
 
-internal sealed class BindingEditor
+internal sealed partial class BindingEditor
 {
     public bool Visible { get; private set; }
     private int index;
@@ -125,32 +123,5 @@ internal sealed class BindingEditor
             notice = Text("設定を書き込めません", "Could not write the config file.");
             return false;
         }
-    }
-
-    public void Draw(SpriteBatch batch, SwitchSettings config)
-    {
-        if (!Visible) return;
-        var rule = Profile.Rules[index];
-        int width = Math.Max(1, Math.Min(660, (int)(Main.screenWidth / Main.UIScale) - 16));
-        int x = Math.Max(4, ((int)(Main.screenWidth / Main.UIScale) - width) / 2);
-        int y = Math.Max(4, ((int)(Main.screenHeight / Main.UIScale) - 300) / 2);
-        batch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(x, y, width, 300), new Color(16, 25, 46, 245));
-        void Line(string value, int row, Color color)
-        {
-            var size = FontAssets.MouseText.Value.MeasureString(value);
-            float scale = Math.Min(.88f, (width - 24) / Math.Max(1f, size.X));
-            Utils.DrawBorderString(batch, value, new Vector2(x + 12, y + 10 + row * 28), color, scale);
-        }
-        Line($"Switch 2 Controls   /   {rule.Layer}", 0, Color.Gold);
-        int start = Math.Clamp(index - 2, 0, Profile.Rules.Count - 5);
-        for (int i = start; i < start + 5; i++)
-        {
-            var r = Profile.Rules[i];
-            Line($"{(i == index ? ">" : " ")}   {Text(r.Label, r.EnglishLabel)}     {Value(r, config)}", i - start + 1, i == index ? Color.Yellow : Color.White);
-        }
-        Line(capturing ? Text("登録するボタンを押して離す（修飾ボタンを先に）", "Press and release your binding. Hold the modifier first.")
-            : Text("上下 選択    L/R カテゴリ    A 割り当て    B 閉じる", "Up/Down: select    L/R: category    A: bind    B: close"), 7, Color.LightCyan);
-        Line(Text("X 初期値    Y 解除    マイナス＋X カテゴリを初期値へ", "X: default    Y: clear    Minus + X: reset category"), 8, Color.White);
-        Line(notice, 9, Color.LightGreen);
     }
 }

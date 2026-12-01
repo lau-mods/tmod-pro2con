@@ -6,7 +6,7 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <Target Name="BuildUsbReader" BeforeTargets="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('OSX'))"
-          Inputs="Native/pro2hid.c;Native/build.sh" Outputs="Content/pro2hid.bin">
+          Inputs="Native/usb_setup.c;Native/usb_setup.h;Native/pro2hid.c;Native/build.sh" Outputs="Content/pro2hid.bin">
     <Exec Command="sh Native/build.sh" />
   </Target>
 </Project>

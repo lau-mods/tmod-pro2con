@@ -4,15 +4,11 @@ macOS の tModLoader で、USB 接続した Nintendo Switch 2 Pro コントロ�
 
 ## 起動
 
-1. コントローラーを USB 接続し、pro2steam4mac の `switch2pro_bulk_init` を実行します。手元の開発環境では、このプロジェクトから下のコマンドで実行できます。USB を抜き差しして入力が止まった場合も同じです。
-2. Steam から **tModLoader** を起動します。Mod 管理画面の表示名は **Switch 2 Controls**、内部名は `test` です。ゲームをすでに起動している場合は Mod をリロードしてください。
-3. タイトル画面で十字キーで移動し、A で決定、B で戻れます。Steam の設定にパッドが表示されなくても使えます。他のゲームパッドが優先される場合は外してください。
+Steam から **tModLoader** を起動し、Switch 2 Pro コントローラーを USB で接続してください。接続は起動前でも、タイトル画面やプレイ中でも構いません。**Switch 2 Controls** が接続のたびに入力を自動で初期化します。更新前からゲームを開いていた場合は、一度 Mod をリロードしてください。
 
-```sh
-./.tmp/pro2steam4mac/switch2pro_bulk_init
-```
+初期化が終わると、タイトル画面で十字キー・A（決定）・B（戻る）が使えます。Steam の設定にパッドが表示されなくても使えます。他のゲームパッドが優先される場合は外してください。
 
-別の Mac では pro2steam4mac のディレクトリで `make switch2pro_bulk_init`、続いて `./switch2pro_bulk_init` を実行します。ビルドには clang と libusb が必要です。今回の手元の環境では初期化17件の成功を確認しました。[pro2steam4mac](https://github.com/claustra01/pro2steam4mac)
+初期化には pro2steam4mac と同じ17件の USB コマンドを使用します。Mod が macOS の IOKit 経由で実行するため、手動コマンドや libusb のインストールは不要です。[pro2steam4mac](https://github.com/claustra01/pro2steam4mac)
 
 ## 初期操作
 
@@ -39,7 +35,7 @@ macOS の tModLoader で、USB 接続した Nintendo Switch 2 Pro コントロ�
 
 ワールド内で **マイナスを保持してプラス** を押します。チャットコマンド `/switchpad` でも開けます。
 
-- 十字キー上下で操作を選び、L/R で場面のカテゴリを移ります。
+- 十字キー上下で操作を選び、L/R で上部のアイコンタブを切り替えます。金枠が選択中の操作です。右端にはボタンを押す順に表示します。
 - A を押して一度離し、新しいボタンを押して離します。コンボは修飾ボタンを先に保持します。GL・GR・C も選択できます。
 - Y で解除、X で選択項目を初期値に復元、マイナス＋X でそのカテゴリを復元します。B で閉じます。
 - 保存先は `tModLoader/ModConfigs/test_SwitchSettings.json` です。ゲームの「Mod Configuration → Switch 2 Pro Controller」から肩ボタンとトリガーの入れ替え、自動収納、移動・照準・ナビゲーションのスティック、上下反転、デッドゾーン、カーソル色を変更できます。

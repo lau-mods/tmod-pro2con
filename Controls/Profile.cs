@@ -20,20 +20,26 @@ public sealed class Assignment
 public sealed class SwitchSettings : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
+    [Header("Controller")]
     [DefaultValue(true)] public bool Enabled = true;
     [DefaultValue(false)] public bool SwapShouldersAndTriggers;
-    [DefaultValue(true)] public bool InvertUsbVerticalAxis = true;
-    public Color CursorTint = Color.White;
-    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryMovementStick = InputStick.Disabled;
-    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryAimStick = InputStick.Disabled;
-    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryNavigationStick = InputStick.Disabled;
     [DefaultValue(true)] public bool AutoStow = true;
+
+    [Header("Sticks")]
     [DefaultValue(InputStick.Left)] public InputStick MovementStick = InputStick.Left;
+    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryMovementStick = InputStick.Disabled;
     [DefaultValue(InputStick.Right)] public InputStick AimStick = InputStick.Right;
+    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryAimStick = InputStick.Disabled;
     [DefaultValue(InputStick.Left)] public InputStick NavigationStick = InputStick.Left;
-    public override void OnChanged() => Overrides ??= new();
-    [Range(0, 60), DefaultValue(12)] public int StickDeadZonePercent = 12;
+    [DefaultValue(InputStick.Disabled)] public InputStick SecondaryNavigationStick = InputStick.Disabled;
+    [DefaultValue(true)] public bool InvertUsbVerticalAxis = true;
+    [SliderColor(255, 217, 119), Range(0, 60), DefaultValue(12)] public int StickDeadZonePercent = 12;
+    public Color CursorTint = Color.White;
+
+    [Header("Bindings")]
     public Dictionary<string, Assignment> Overrides = new();
+
+    public override void OnChanged() => Overrides ??= new();
 }
 
 internal enum Area { World, Map, Menu, Inventory, Chest, Shop, Craft, Equipment, Carrying, Housing, Reforge, Info }
