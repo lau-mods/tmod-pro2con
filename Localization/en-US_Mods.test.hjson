@@ -1,3 +1,217 @@
-# This file will automatically update with entries for new content after a build and reload.
-# Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
+Configs: {
+	SwitchSettings: {
+		DisplayName: Switch 2 Pro Controller
 
+		Enabled: {
+			Label: Enable USB controller
+			Tooltip: Reads a USB-initialized Switch 2 Pro Controller on macOS.
+		}
+
+		SwapShouldersAndTriggers: {
+			Label: Swap Shoulders And Triggers
+			Tooltip: ""
+		}
+
+		InvertUsbVerticalAxis: {
+			Label: Invert Usb Vertical Axis
+			Tooltip: ""
+		}
+
+		StickDeadZonePercent: {
+			Label: Stick Dead Zone Percent
+			Tooltip: ""
+		}
+
+		Overrides: {
+			Label: Custom bindings
+			Tooltip: In a world, hold Minus and press Plus to edit bindings with the controller.
+		}
+
+		AutoStow: {
+			Label: Auto-stow carried item
+			Tooltip: Return the cursor stack to your inventory when closing it with the controller.
+		}
+
+		MovementStick: {
+			Label: Movement Stick
+			Tooltip: ""
+		}
+
+		AimStick: {
+			Label: Aim Stick
+			Tooltip: ""
+		}
+
+		NavigationStick: {
+			Label: Navigation Stick
+			Tooltip: ""
+		}
+
+		CursorTint: {
+			Label: Controller cursor color
+			Tooltip: Color of the gamepad pointer.
+		}
+
+		SecondaryMovementStick: {
+			Label: Secondary Movement Stick
+			Tooltip: ""
+		}
+
+		SecondaryAimStick: {
+			Label: Secondary Aim Stick
+			Tooltip: ""
+		}
+
+		SecondaryNavigationStick: {
+			Label: Secondary Navigation Stick
+			Tooltip: ""
+		}
+	}
+
+	Assignment: {
+		Tooltip: ""
+
+		Modifier: {
+			Label: Modifier
+			Tooltip: ""
+		}
+
+		Button: {
+			Label: Button
+			Tooltip: ""
+		}
+	}
+
+	PadButton: {
+		Tooltip: ""
+
+		None: {
+			Label: None
+			Tooltip: ""
+		}
+
+		B: {
+			Label: B
+			Tooltip: ""
+		}
+
+		A: {
+			Label: A
+			Tooltip: ""
+		}
+
+		Y: {
+			Label: Y
+			Tooltip: ""
+		}
+
+		X: {
+			Label: X
+			Tooltip: ""
+		}
+
+		R: {
+			Label: R
+			Tooltip: ""
+		}
+
+		ZR: {
+			Label: Z R
+			Tooltip: ""
+		}
+
+		Plus: {
+			Label: Plus
+			Tooltip: ""
+		}
+
+		RightStick: {
+			Label: Right Stick
+			Tooltip: ""
+		}
+
+		Right: {
+			Label: Right
+			Tooltip: ""
+		}
+
+		Down: {
+			Label: Down
+			Tooltip: ""
+		}
+
+		Left: {
+			Label: Left
+			Tooltip: ""
+		}
+
+		L: {
+			Label: L
+			Tooltip: ""
+		}
+
+		Up: {
+			Label: Up
+			Tooltip: ""
+		}
+
+		ZL: {
+			Label: Z L
+			Tooltip: ""
+		}
+
+		Minus: {
+			Label: Minus
+			Tooltip: ""
+		}
+
+		LeftStick: {
+			Label: Left Stick
+			Tooltip: ""
+		}
+
+		Home: {
+			Label: Home
+			Tooltip: ""
+		}
+
+		Capture: {
+			Label: Capture
+			Tooltip: ""
+		}
+
+		C: {
+			Label: C
+			Tooltip: ""
+		}
+
+		GR: {
+			Label: G R
+			Tooltip: ""
+		}
+
+		GL: {
+			Label: G L
+			Tooltip: ""
+		}
+	}
+
+	InputStick: {
+		Tooltip: ""
+
+		Left: {
+			Label: Left
+			Tooltip: ""
+		}
+
+		Right: {
+			Label: Right
+			Tooltip: ""
+		}
+
+		Disabled: {
+			Label: Disabled
+			Tooltip: ""
+		}
+	}
+}

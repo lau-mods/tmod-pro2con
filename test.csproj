@@ -2,6 +2,11 @@
   <Import Project="../tModLoader.targets" />
 
   <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.tmp/**</DefaultItemExcludes>
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
+  <Target Name="BuildUsbReader" BeforeTargets="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('OSX'))"
+          Inputs="Native/pro2hid.c;Native/build.sh" Outputs="Content/pro2hid.bin">
+    <Exec Command="sh Native/build.sh" />
+  </Target>
 </Project>

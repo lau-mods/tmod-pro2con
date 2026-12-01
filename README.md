@@ -1,51 +1,67 @@
-# test — Terraria Mod
+# Switch 2 Controls
 
-Terraria 1.4.4.9 / tModLoader 2026.09 系向けの C# Mod 開発プロジェクト。
+macOS の tModLoader で、USB 接続した Nintendo Switch 2 Pro コントローラーを使うためのクライアント Mod。Switch 版「シンプル」を基に、印字どおりのボタン、同時押し、場面別の割り当てを使えます。対象は Terraria 1.4.4.9 / tModLoader 2026.09 系です。
 
-## 開発環境
+## 起動
 
-- .NET SDK 8.0 Arm64 (C# 12、Apple Silicon ネイティブ)
-- Steam 版 tModLoader
-- Visual Studio Code + C# / C# Dev Kit
-- 親ディレクトリの `tModLoader.targets` から Steam 版の DLL とビルド設定を参照する。
+1. コントローラーを USB 接続し、pro2steam4mac の `switch2pro_bulk_init` を実行します。手元の開発環境では、このプロジェクトから下のコマンドで実行できます。USB を抜き差しして入力が止まった場合も同じです。
+2. Steam から **tModLoader** を起動します。Mod 管理画面の表示名は **Switch 2 Controls**、内部名は `test` です。ゲームをすでに起動している場合は Mod をリロードしてください。
+3. タイトル画面で十字キーで移動し、A で決定、B で戻れます。Steam の設定にパッドが表示されなくても使えます。他のゲームパッドが優先される場合は外してください。
+
+```sh
+./.tmp/pro2steam4mac/switch2pro_bulk_init
+```
+
+別の Mac では pro2steam4mac のディレクトリで `make switch2pro_bulk_init`、続いて `./switch2pro_bulk_init` を実行します。ビルドには clang と libusb が必要です。今回の手元の環境では初期化17件の成功を確認しました。[pro2steam4mac](https://github.com/claustra01/pro2steam4mac)
+
+## 初期操作
+
+| 場面 | 操作 | ボタン |
+| --- | --- | --- |
+| ワールド | 移動・照準 | 左スティック・右スティック |
+| ワールド | ジャンプ・ロックオン | A・B |
+| ワールド | アイテム使用・フック | ZR・ZL |
+| ワールド | 対象を使う・サブ使用 | Y。操作対象を優先 |
+| ワールド | 前・次のホットバー | L・R を単独で離す |
+| ワールド | クイック回復・マナ・バフ | R を保持して A・Y・B |
+| ワールド | 持ち物を開く・全画面マップ | X・マイナス |
+| ワールド・マップ | 表示倍率・マップ倍率 | R＋上下・L＋上下 |
+| 持ち物 | 拾う・置く・閉じる | A・B |
+| 持ち物 | 使用／装備・お気に入り・分割 | ZR・Y・ZL |
+| アイテムを持った状態 | しまう・ゴミ箱・地面に投げる | ZR・Y・ZL |
+| 宝箱 | 選んだ中身を回収・持ち物から預ける | 宝箱側で Y・持ち物側で下 |
+| 装備 | 装備の表示切替・ロードアウト間で共有 | ZR・ZL |
+| 店・製作・鍛冶 | 購入・製作・鍛え直し | 対象に合わせて A |
+
+修飾ボタンを先に押すか、2ボタンを同じフレームに押すとコンボが成立します。R＋A は回復1回で、R を離してもホットバーは送りません。A を先に押すとすぐにジャンプします。
+
+## 割り当ての変更
+
+ワールド内で **マイナスを保持してプラス** を押します。チャットコマンド `/switchpad` でも開けます。
+
+- 十字キー上下で操作を選び、L/R で場面のカテゴリを移ります。
+- A を押して一度離し、新しいボタンを押して離します。コンボは修飾ボタンを先に保持します。GL・GR・C も選択できます。
+- Y で解除、X で選択項目を初期値に復元、マイナス＋X でそのカテゴリを復元します。B で閉じます。
+- 保存先は `tModLoader/ModConfigs/test_SwitchSettings.json` です。ゲームの「Mod Configuration → Switch 2 Pro Controller」から肩ボタンとトリガーの入れ替え、自動収納、移動・照準・ナビゲーションのスティック、上下反転、デッドゾーン、カーソル色を変更できます。
+
+割り当てが重なる場合は、その画面に固有の操作を優先します。設定画面はゲームフォントが日本語を表示できるときに日本語、その他では英語で表示します。ゲーム本体の操作ヒントには PC 版の表示が残ります。
+
+## 対応範囲
+
+- USB 初期化後の入力を IOHID から取得し、ゲームプロセス内で SDL / FNA に渡します。シリアル番号の登録や常駐ドライバーは不要です。Bluetooth と通常版 Terraria は対象外です。
+- シングルプレイでは装備欄の ZL で共有を切り替えられます。他ロードアウトの同じ枠が空いている場合に現物を移し、先に装備がある枠はそれを優先します。共有の指定はアイテムと一緒に保存されます。マルチプレイでは装備共有を行いません。
+- 研究はジャーニーモードの持ち物で上、住宅の確認は住宅ページで ZR です。住宅確認はプレイヤーが立っている部屋を調べます。
+- 画像にある製作の検索・フィルタ、周辺の宝箱を材料にする切替、バナー画面は未対応です。独立したエイムモード、グリッドスナップ、フック専用照準および画像のスクロール外・「高度 → 詳細」の完全な一致も未確認です。Switch 実機と照合できていない挙動には PC 版の操作を使用しています。
 
 ## ビルド
 
-VS Code でこのフォルダを開き、**Cmd + Shift + B** で Mod をビルドする。
-タスクの「Mod: Compile only」は C# のコンパイルのみ実行する。
-
-ターミナルから実行する場合:
+VS Code でこのフォルダーを開き **Cmd + Shift + B**。ターミナルでは次のコマンドを使用します。
 
 ```sh
 export PATH="$HOME/.dotnet:$PATH"
-export DOTNET_GENERATE_ASPNET_CERTIFICATE=false
 dotnet build --disable-build-servers -p:UseSharedCompilation=false
 ```
 
-コンパイルのみ:
+生成先は `../../Mods/test.tmod` です。C# のコンパイルだけなら `-p:BuildMod=false` を追加します。Apple Silicon 用 .NET 8 SDK を使い、Steam 同梱の x64 ランタイムでも読み込めるように USB ライブラリは universal でビルドします。C のソースを変更した場合、通常のビルドで自動更新します。ゲーム内からビルドする場合は先に `sh Native/build.sh` を実行してください。
 
-```sh
-dotnet build -p:BuildMod=false --disable-build-servers -p:UseSharedCompilation=false
-```
-
-Mod ファイルは `../../Mods/test.tmod` に生成される。
-ゲーム内の Mod 管理画面で test を有効化し、Mod をリロードする。
-ゲーム内の「Mod ソース」からもビルドできる。
-
-## ファイル構成
-
-- `test.cs`: Mod のエントリーポイント
-- `test.csproj`: C# プロジェクトと tModLoader 参照
-- `build.txt`: Mod 名・作者・バージョン
-- `Localization/`: 翻訳テキスト
-- `Properties/launchSettings.json`: tModLoader の起動プロファイル
-- `.vscode/`: エディター拡張機能とビルドタスク
-- `global.json`: .NET 8 SDK の選択設定
-
-新しいアイテムや NPC などは必要に応じて `Content/` などに追加する。
-
-## VS Code の SDK 検出
-
-Apple Silicon 版 SDK は `~/.dotnet` にあり、ログインシェルの PATH に設定済み。
-VS Code を完全に終了して再起動すると、新しい PATH が反映される。
-`dotnet --info` の Architecture が arm64 であることを確認する。
+設計、参考にした実装、実機入力の測定記録は調査メモにあります。[調査メモ](docs/controller-plan.md)
