@@ -1,14 +1,14 @@
 # Switch 2 Controls
 
-macOS の tModLoader で、USB 接続した Nintendo Switch 2 Pro コントローラーを使うためのクライアント Mod。Switch 版「シンプル」を基に、印字どおりのボタン、同時押し、場面別の割り当てを使えます。対象は Terraria 1.4.4.9 / tModLoader 2026.09 系です。
+macOS の tModLoader で、USB 接続した Nintendo Switch 2 Pro コントローラーを使うためのクライアント Mod。
+
+- Terraria 1.4.4.9
+- tModLoader 2026.09 系
 
 ## 起動
 
-Steam から **tModLoader** を起動し、Switch 2 Pro コントローラーを USB で接続してください。接続は起動前でも、タイトル画面やプレイ中でも構いません。**Switch 2 Controls** が接続のたびに入力を自動で初期化します。更新前からゲームを開いていた場合は、一度 Mod をリロードしてください。
-
+Steam から **tModLoader** を起動し、Switch 2 Pro コントローラーを USB で接続してください。接続は起動前でも、タイトル画面やプレイ中でも構いません。**Switch 2 Controls** が接続のたびに入力を自動で初期化します。
 初期化が終わると、タイトル画面で十字キー・A（決定）・B（戻る）が使えます。Steam の設定にパッドが表示されなくても使えます。他のゲームパッドが優先される場合は外してください。
-
-初期化には pro2steam4mac と同じ17件の USB コマンドを使用します。Mod が macOS の IOKit 経由で実行するため、手動コマンドや libusb のインストールは不要です。[pro2steam4mac](https://github.com/claustra01/pro2steam4mac)
 
 ## 初期操作
 
