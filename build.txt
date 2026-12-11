@@ -1,6 +1,6 @@
 displayName = Switch 2 Controls
 author = claustra01
-version = 0.2.2
+version = 0.2.3
 side = Client
 sortAfter = morecontrol, ControllerConfigurator
 buildIgnore = .tmp/*, .git/*, .vscode/*, bin/*, obj/*, docs/*, Native/*, README.md, global.json

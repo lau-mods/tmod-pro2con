@@ -89,9 +89,9 @@ internal sealed partial class BindingEditor
             view.Fill(426, 99 + (track - thumb) * start / (category.Count - rowCount), 4, thumb, Rim);
         }
         view.Fill(9, footer + 20, 422, 1, Rim);
-        if (capturing || notice.Length != 0)
+        if (capturing || notice != Notice.None)
         {
-            string message = capturing ? Text("登録するボタンを押して離す（修飾ボタンを先に）", "Press and release the binding. Hold the modifier first.") : notice;
+            string message = capturing ? Text("ボタンを押して離してください（修飾ボタンが先）", "Press and release the binding. Hold the modifier first.") : NoticeText();
             view.Label(message, 220, footer + 32, 412, .71f, Gold, .5f);
         }
         else
@@ -151,12 +151,26 @@ internal sealed partial class BindingEditor
             Tile(x + 3, y + 3, w - 6, h - 6, 1, fill);
         }
 
-        public void Label(string text, int x, int y, int maxWidth, float size, Color color, float align = 0)
+        public void Label(string text, int x, int y, int maxWidth, float size, Color color, float align = 0, int maxHeight = 22)
         {
             var font = FontAssets.MouseText.Value;
-            float fit = Math.Min(size, maxWidth / Math.Max(1f, font.MeasureString(text).X)) * scale;
-            // Terraria's mouse font includes line spacing below the glyphs.
-            Utils.DrawBorderString(batch, text, Point(x, y + 2), color, fit, align, .5f);
+            // Measure the glyphs instead of the full line, which includes space below the baseline.
+            int top = int.MaxValue, bottom = int.MinValue;
+            foreach (char ch in text)
+            {
+                if (char.IsWhiteSpace(ch)) continue;
+                var glyph = font.SpriteCharacters.TryGetValue(ch, out var data) ? data : font.DefaultCharacterData;
+                top = Math.Min(top, glyph.Padding.Y);
+                bottom = Math.Max(bottom, glyph.Padding.Y + glyph.Glyph.Height);
+            }
+            if (bottom <= top) return;
+
+            var measured = font.MeasureString(text);
+            float fit = Math.Min(size, Math.Min((maxWidth - 2) / Math.Max(1f, measured.X),
+                (maxHeight - 2) / (float)(bottom - top))) * scale;
+            var center = Point(x, y);
+            var position = new Vector2(center.X - measured.X * fit * align, center.Y - (top + bottom) * .5f * fit);
+            Utils.DrawBorderString(batch, text, position, color, fit);
         }
 
         public void Icon(Texture2D texture, Rectangle frame, int x, int y)
@@ -193,14 +207,19 @@ internal sealed partial class BindingEditor
                 PadButton.ZL or PadButton.ZR => new Color(229, 136, 132),
                 _ => new Color(170, 183, 214)
             };
-            Tile(x - w / 2, y - 10, w, 20, face ? 5 : 3, ring);
-            Tile(x - w / 2 + 2, y - 8, w - 4, 16, face ? 4 : 2, Ink);
+            if (face)
+            {
+                Tile(x - w / 2, y - 10, w, 20, 4, ring);
+                Tile(x - w / 2 + 1, y - 9, w - 2, 18, 2, ring);
+            }
+            else Tile(x - w / 2, y - 10, w, 20, 3, ring);
+            Tile(x - w / 2 + 2, y - 8, w - 4, 16, 2, Ink);
             string legend = key switch
             {
                 PadButton.Plus => "+", PadButton.Minus => "-", PadButton.LeftStick => "LS",
                 PadButton.RightStick => "RS", _ => key.ToString()
             };
-            Label(legend, x, y, w - 4, .71f, Color.White, .5f);
+            Label(legend, x, y, w - 4, .71f, Color.White, .5f, maxHeight: 14);
         }
 
         public void Binding(Assignment binding, int right, int y)

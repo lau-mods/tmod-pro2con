@@ -210,10 +210,11 @@ public sealed class SwitchControlsCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "switchpad";
-    public override string Description => "Open the Switch controller binding editor";
+    public override string Description => BindingEditor.Text("コントローラーの操作設定を開く", "Open the Switch controller binding editor");
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         if (!ModContent.GetInstance<ControllerSystem>().OpenEditor())
-            caller.Reply("Switch 2 Pro Controller を USB で接続し、初期化が終わってから再度お試しください。");
+            caller.Reply(BindingEditor.Text("Switch 2 Pro Controller を USB で接続し、初期化が終わってから再度お試しください。",
+                "Connect the Switch 2 Pro Controller via USB and try again once it finishes initializing."));
     }
 }
